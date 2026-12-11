@@ -1,6 +1,6 @@
 use std::fmt::{Display, Formatter};
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub enum BinOp {
     Add,
     Sub,
@@ -21,6 +21,7 @@ impl Display for BinOp {
     }
 }
 
+#[derive(Debug, Clone)]
 pub enum UnaryOp {
     Negate,
     Plus,

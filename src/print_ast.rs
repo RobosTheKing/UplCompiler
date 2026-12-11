@@ -1,4 +1,4 @@
-use crate::ast::{Accept, AstVisitor, Binary, Expr, Grouping, Literal, LiteralValue, Unary};
+use crate::ast::{_Accept, AstVisitor, Binary, Expr, Grouping, Literal, LiteralValue, Unary, Let, Ident};
 
 pub struct PrintAst;
 
@@ -26,6 +26,14 @@ impl WalkerData {
 }
 
 impl AstVisitor<bool, WalkerData> for PrintAst {
+    fn visit_error(&mut self, visitor: (), data: WalkerData) -> bool {
+        let prefix = get_prefix(data.is_last);
+
+        println!("{}{}{}", data.indent, prefix, "ERROR");
+        
+        true
+    }
+
     fn visit_binary(&mut self, visitor: &Binary, data: WalkerData) -> bool {
         let prefix = get_prefix(data.is_last);
 
@@ -56,6 +64,16 @@ impl AstVisitor<bool, WalkerData> for PrintAst {
         true
     }
 
+    fn visit_ident(&mut self, visitor: &Ident, data: WalkerData) -> bool {
+        let prefix = get_prefix(data.is_last);
+
+        println!("{}{}{}", data.indent, prefix, "Literal".to_string());
+        let new_indent = get_new_indent(data.indent, data.is_last);
+        println!("{}{}", new_indent, visitor.name);
+        
+        true
+    }
+
     fn visit_unary(&mut self, visitor: &Unary, data: WalkerData) -> bool {
         let prefix = get_prefix(data.is_last);
 
@@ -63,6 +81,15 @@ impl AstVisitor<bool, WalkerData> for PrintAst {
         let new_indent = get_new_indent(data.indent, data.is_last);
 
         visitor.right.accept(self, WalkerData::new(true, new_indent))
+    }
+
+    fn visit_let(&mut self, visitor: &Let, data: WalkerData) -> bool {
+        let prefix = get_prefix(data.is_last);
+
+        println!("{}{}{}", data.indent, prefix, format!("Let name = {}", visitor.name));
+        let new_indent = get_new_indent(data.indent, data.is_last);
+        
+        visitor.val.accept(self, WalkerData::new(true, new_indent))
     }
 }
 

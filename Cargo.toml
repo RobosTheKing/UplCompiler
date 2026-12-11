@@ -4,3 +4,7 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
+dotnetdll = "0.5.1"
+chumsky = "0.14.1"
+logos = "0.16.1"
+ariadne = "0.6.0"

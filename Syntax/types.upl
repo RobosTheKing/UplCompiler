@@ -1,0 +1,77 @@
+// tuples are the same as in rust, but if you want to give them a name you use the tuple keyword
+tuple MyTuple(u32, bool)
+
+// to make a tuple you do this
+val tuple = (1, true) // is type (i32, bool) but its not type MyTuple
+
+// to instantiate named tuples you use them like functions
+val myTuple = MyTuple(2, false) // is of type MyTuple but not of type (i32, bool)
+
+// declaring a struct (making it public with 'pub' makes it usable outside of this module)
+struct MyStruct {
+    // add fields
+    // ...
+}
+
+// declaring methods (a method has access to private fields) (i am 'borrowing' this from rust ;))
+impl MyStruct {
+    fn method(self) {
+        // body
+        ...
+    }
+
+    fn new() -> Self {
+        return MyStruct {
+            // initialize fields
+        }
+    }
+
+    // creating a static method (is called like 'MyStruct::staticMethod()' (the same as rust ;)))
+    pub fn staticMethod() -> i32 {
+
+    }
+}
+
+// defining an interface (it's literally traits in rust i just like the word interface more)
+interface MyInterface {
+    fn scream() // a static function that the type must implement
+
+    fn talk(self) // a method that the type must implement
+
+    // works both for methods and static functions
+    fn defaultMethod(self) {
+        // default implementation
+    }
+}
+
+// implementing an interface
+impl MyInterface for MyStruct {
+    fn scream() {
+        println("AAAAAAAAA")
+    }
+
+    fn talk(self) {
+        println(self.someField)
+    }
+
+    // didn't need to implement the default function (though i could have)
+}
+
+
+
+// enum are just enumerated values
+enum Bar : u32 /* can give it an underlining integer type */ {
+    Option1, // is value 0
+    Option2 = 3, // you can set what value this enum represents in this case its 3 so 1 and 2 were skipped
+    Option3, // is value 4
+}
+
+// to make adts (ie. tagged unions) you use the adt keyword
+// also it can work the same as an enum if all states do not have a type attached
+// it's the same as rusts enums
+adt Baz { // you can also give it an underlining integer type
+    Option1, // empty option
+    Option2(i8, String), // tuple
+    Option3 { number: i32, isCool: bool }
+}
+

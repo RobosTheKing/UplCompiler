@@ -1,0 +1,36 @@
+// examples
+
+// declare variables
+// immutable (this infers the type of i32)
+val number = 10
+// mutable
+var name: String = "Bob"
+
+while (cond) {
+    // body
+}
+
+do {
+    // body
+} while (cond)
+
+for (i in iterator) {
+
+}
+
+// copying kotlins if expressions
+val x = if (cond) { 1 } else { 2 }
+
+// declaring a function (by default it is private to the module it is in)
+fn function(parameter: ParameterType) -> ReturnType {
+
+}
+
+// TODO: decide how generic syntax will look like (maybe like jai?)
+// let me easily reflect over types at comp time and runtime
+// maybe let me generate code based on it
+
+// TODO: have a more intuitive macro syntax than rust
+// again maybe copy jai ig
+
+// TODO: Add more things to the todos ;)

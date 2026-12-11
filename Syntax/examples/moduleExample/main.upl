@@ -1,0 +1,32 @@
+// ./main.upl
+
+// main is supposed to be the file that connects all modules
+
+#import "struct" // imports the struct module
+
+// in the future i would like to add a metaprograming system similar to jai (still deciding the syntax)
+
+fn main() {
+    // infers the struct type and calls the constructor
+    val new_struct = Struct::new(); // also you can use semicolons to separate statements but they are implicitly inserted by the compiler
+
+    // you can do this because its public
+    println(new_struct.barString)
+
+    // you can't do this because its private to the module
+    // println(new_struct.barString)
+
+    // you can call public methods
+    new_struct.publicMethod()
+
+    // also you can't call private methods
+    // new_struct.privateMethod()
+}
+
+fn Struct.extensionMethod(self) {
+    // you can do this because its public
+    println(self.barString)
+
+    // you can't do this because its private to the module
+    // println(self.barString)
+}
