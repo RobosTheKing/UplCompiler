@@ -2,19 +2,23 @@
 
 // main is supposed to be the file that connects all modules
 
-#import "struct" // imports the struct module
+// any import that can be interpreted as a path (ie. staring with a ./ or ../) will be treated as a file other wise it's a module
+#import struct // imports the struct module - this will expose all public symbols of this module
+// to have it namespaced you can do this
+std = #import std // imports the standard library
 
-// in the future i would like to add a metaprograming system similar to jai (still deciding the syntax)
+
 
 fn main() {
     // infers the struct type and calls the constructor
-    val new_struct = Struct::new(); // also you can use semicolons to separate statements but they are implicitly inserted by the compiler
+    val new_struct = Baz::new(); // also you can use semicolons to separate statements but they are implicitly inserted by the compiler
 
     // you can do this because its public
-    println(new_struct.barString)
+    // also println is now namespaced because of the import
+    std::println(new_struct.barString)
 
     // you can't do this because its private to the module
-    // println(new_struct.barString)
+    // std::println(new_struct.barString)
 
     // you can call public methods
     new_struct.publicMethod()
@@ -23,10 +27,10 @@ fn main() {
     // new_struct.privateMethod()
 }
 
-fn Struct.extensionMethod(self) {
+fn Baz.extensionMethod(self) {
     // you can do this because its public
-    println(self.barString)
+    std::println(self.barString)
 
     // you can't do this because its private to the module
-    // println(self.barString)
+    // std::println(self.barString)
 }

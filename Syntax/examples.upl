@@ -26,6 +26,35 @@ fn function(parameter: ParameterType) -> ReturnType {
 
 }
 
+// i like rusts pattern matching so i think i want to do the same
+if let ADT::Option1 = x {
+    // x is Option1 of the ADT adt
+}
+
+if let ADT::Option2(value) = x {
+    println(value) // will print the value of the variant
+}
+
+// of course there will be match expressions
+match (x) {
+    ADT::Option1 => {
+        // what happens when x is ADT::Option1
+    }
+    ADT::Option2(10) => {
+        // what happens when x is ADT::Option2 and the value inside is 10
+    }
+    ADT::Option2(value) => {
+        // what happens when c is ADT::Option2 then gets the value inside
+    }
+    _ => {
+        // when no conditions are met
+    }
+}
+
+// TODO: decide how pointers are handled
+
+// TODO: think about if move semantics are too hard
+
 // TODO: decide how generic syntax will look like (maybe like jai?)
 // let me easily reflect over types at comp time and runtime
 // maybe let me generate code based on it
@@ -33,4 +62,7 @@ fn function(parameter: ParameterType) -> ReturnType {
 // TODO: have a more intuitive macro syntax than rust
 // again maybe copy jai ig
 
-// TODO: Add more things to the todos ;)
+// TODO: decide how the metaprogramming syntax will look like
+
+// TODO: decide how to handle foreign functions/types
+// i can just copy jai

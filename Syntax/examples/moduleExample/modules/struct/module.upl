@@ -1,8 +1,0 @@
-// ./modules/struct/module.upl
-
-// this is where you import files that the module needs to be used
-// for this example you import struct.upl
-
-// you can put the module code in here too but it is intended to just import the files it exposes
-
-#import "struct.upl" // imports a file (any import ending with ".upl" will be assumed that it's a file, otherwise its a module)

@@ -1,0 +1,8 @@
+what I want the compiler to target:
+    x86_64 (to be a little faster than LLVM)
+    LLVM
+    dotnet
+
+also it will have an interpreter* so it will also have the byte code as the target
+
+maybe also it could be simpler to target rust?

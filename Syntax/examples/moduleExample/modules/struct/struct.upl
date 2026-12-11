@@ -12,7 +12,7 @@ pub struct Baz {
     var barString: String
 }
 
-impl Struct {
+impl Baz {
     // this has access to private fields
     // can have parameters and/or return types like normal functions
     pub fn method(self) {
@@ -26,8 +26,8 @@ impl Struct {
     }
 
     // defines a constructor
-    pub fn new(foo: i32, bar: i32) -> Struct {
-        return Struct {
+    pub fn new(foo: i32, bar: i32) -> Self {
+        return Baz {
             fooString:  "public string",
             barString:  "private string",
             fooInt:     foo,
