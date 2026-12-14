@@ -1,0 +1,24 @@
+// there are 32 registers
+// the 1st register (r1/rip) is the ip if you need it for some reason
+// the 2nd register (r2/rbp) is the base pointer of the function
+// the 3rd register (r3/rsp) is the stack pointer
+// the 4th register is the return register
+// registers 5-10 are parameters
+// the others are general purpose registers that can be used how ever you want
+// TODO: add floats
+
+// example function that uses ir
+// if targeting rust this feature is not supported (if i decide to target rust)
+fn ir /* needs to have ir keyword before the name */ add(a: i64, b: i64) {
+    mov r4, r5          // will put the value of the first parameter to the return register
+    add r4, r6          // will add what is in the second parameter to the return register
+    ret                 // will return from the function
+}
+
+// the function above would do the same as this function (with optimizations since the above example doesn't setup the stack)
+fn add(a: i64, b: 64) {
+    return a + b
+}
+
+// ir functions are unsafe as you have very lov level power with them
+// i honestly don't think its that useful but i find it cool

@@ -1,0 +1,35 @@
+// all files are their own modules
+// to have modules namespaced you just create a directory and put the file there
+
+// to import another module you use the import keyword
+import module
+
+// to use something from that module you need to namespace it (like rust)
+val bar = module::Bar::new() // lets say this creates a struct named Bar
+
+// to make it so you do not need to namespace the type/function you import it specifically
+import module::Bar
+
+// now you can just do this
+val bar = Bar::new()
+
+// is you want to import multiple things from a module you use curly braces
+import module::{Bar, foo}
+
+foo(bar)
+
+// you can also rename things with "as"
+import module as m
+
+// then you can do
+val bar = m::Bar::new()
+
+// you can rename anything like modules, types or functions (not methods, though you can rename extension methods because they are functions under the hood)
+import module::{Bar as Foo, foo as bar}
+val foo = Foo::new()
+bar(foo)
+
+// if a module is in a directory then you must import it like this
+import module::sub_module
+
+// to have some module globally it's put in some global directory (idk where though) and they can be used in any project

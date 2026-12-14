@@ -1,8 +1,19 @@
+project structure:
+project_root/
+├── main.upl             # Entry point (root script/binary)
+├── math/
+│   ├── vec.upl          # module math::vec
+│   ├── matrix.upl       # module math::matrix
+│   └── geometry/
+│       └── ray.upl      # module math::geometry::ray
+└── strings.upl          # module strings
+
 what I want the compiler to target:
     x86_64 (to be a little faster than LLVM)
     LLVM
     dotnet
 
 also it will have an interpreter* so it will also have the byte code as the target
+first focus on the interpreter, later add dotnet (find a way to translate register based bytecode to stack based bytecode (just treat each used register as a variable))
 
 maybe also it could be simpler to target rust?

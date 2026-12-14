@@ -1,37 +1,37 @@
-// ./modules/struct/struct.upl
+// ./struct.upl
 
 // also module files can import other modules
 // if there was a module named "interface"
-// #import "interface"
+// import interface
 
 // decide if i want to have it like rust (let [mut]) or like kotlin (how it is right now)
 pub struct Baz {
-    pub val fooInt: i32
-    pub var fooString: String
-    val barInt: i32
-    var barString: String
+    pub val foo_int: i32
+    pub var foo_string: String
+    val bar_int: i32
+    var bar_string: String
 }
 
 impl Baz {
     // this has access to private fields
     // can have parameters and/or return types like normal functions
     pub fn method(self) {
-        println(self.fooString)
-        println(self.barString)
+        println(self.foo_string)
+        println(self.bar_string)
     }
 
-    fn privateMethod(self) {
-        println(self.fooString)
-        println(self.barString)
+    fn private_method(self) {
+        println(self.foo_string)
+        println(self.bar_string)
     }
 
     // defines a constructor
     pub fn new(foo: i32, bar: i32) -> Self {
         return Baz {
-            fooString:  "public string",
-            barString:  "private string",
-            fooInt:     foo,
-            barInt:     bar
+            foo_string: "public string",
+            bar_string: "private string",
+            foo_int:     foo,
+            bar_int:     bar
         }
     }
 }

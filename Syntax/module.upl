@@ -1,0 +1,16 @@
+// implicitly a file is it's own module
+// so everything in a file named vec.upl is inside the vec module
+// to have something in a different file be in the same module you can do this
+
+// *inside vec_extensions.upl*
+mod vec
+
+// now everything in this other is now in the vec module
+
+// if you want you can also have scoped modules
+// you can have this scope in multiple files if the user wants
+
+mod vec_math {
+    // everything here is now in the vec::vec_math module
+}
+

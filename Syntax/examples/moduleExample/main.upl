@@ -3,9 +3,9 @@
 // main is supposed to be the file that connects all modules
 
 // any import that can be interpreted as a path (ie. staring with a ./ or ../) will be treated as a file other wise it's a module
-#import struct // imports the struct module - this will expose all public symbols of this module
+import struct::Baz // imports the struct "Baz" from module "struct"
 // to have it namespaced you can do this
-std = #import std // imports the standard library
+import std // imports the standard library
 
 
 
@@ -15,22 +15,24 @@ fn main() {
 
     // you can do this because its public
     // also println is now namespaced because of the import
-    std::println(new_struct.barString)
+    std::println(new_struct.bar_string)
 
     // you can't do this because its private to the module
-    // std::println(new_struct.barString)
+    // std::println(new_struct.bar_string)
 
     // you can call public methods
-    new_struct.publicMethod()
+    new_struct.public_method()
 
     // also you can't call private methods
-    // new_struct.privateMethod()
+    // new_struct.private_method()
+
+    new_struct.extension_method()
 }
 
-fn Baz.extensionMethod(self) {
+fn Baz.extension_method(self) {
     // you can do this because its public
-    std::println(self.barString)
+    std::println(self.bar_string)
 
     // you can't do this because its private to the module
-    // std::println(self.barString)
+    // std::println(self.bar_string)
 }

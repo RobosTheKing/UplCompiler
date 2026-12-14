@@ -1,0 +1,19 @@
+// to make something public you use the pub keyword
+// there are two uses:
+//  - to make a field of a struct public to use outside the struct itself
+//  - to make a type or function visible outside it's module
+
+// everything by default is file private
+// to make something public to everything you use the "pub" keyword
+
+// this function can be used outside this module and in other files in the same module
+pub fn foo() {
+
+}
+
+// to make something public only to the rest of the module you use this:
+
+// this function if only usable in the same module
+pub(mod) fn bar() {
+
+}
