@@ -9,14 +9,15 @@
 
 // example function that uses ir
 // if targeting rust this feature is not supported (if i decide to target rust)
-fn ir /* needs to have ir keyword before the name */ add(a: i64, b: i64) {
+// must be marked with the ir keyword
+fn ir add(a: i64, b: i64) {
     mov r4, r5          // will put the value of the first parameter to the return register
     add r4, r6          // will add what is in the second parameter to the return register
     ret                 // will return from the function
 }
 
 // the function above would do the same as this function (with optimizations since the above example doesn't setup the stack)
-fn add(a: i64, b: 64) {
+fn add(a: i64, b: i64) {
     return a + b
 }
 

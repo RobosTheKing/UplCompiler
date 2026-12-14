@@ -9,7 +9,7 @@ project_root/
 └── strings.upl          # module strings
 
 what I want the compiler to target:
-    x86_64 (to be a little faster than LLVM)
+    x86_64 (to be a little faster at compiling than LLVM)
     LLVM
     dotnet
 
