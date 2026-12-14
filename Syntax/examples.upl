@@ -44,7 +44,7 @@ match (x) {
         // what happens when x is ADT::Option2 and the value inside is 10
     }
     ADT::Option2(value) => {
-        // what happens when c is ADT::Option2 then gets the value inside
+        // what happens when x is ADT::Option2 then gets the value inside
     }
     _ => {
         // when no conditions are met

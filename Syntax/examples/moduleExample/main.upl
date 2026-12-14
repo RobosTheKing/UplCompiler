@@ -11,11 +11,11 @@ import std // imports the standard library
 
 fn main() {
     // infers the struct type and calls the constructor
-    val new_struct = Baz::new(); // also you can use semicolons to separate statements but they are implicitly inserted by the compiler
+    val new_struct = Baz::new(69, 420); // also you can use semicolons to separate statements but they are implicitly inserted by the compiler
 
     // you can do this because its public
     // also println is now namespaced because of the import
-    std::println(new_struct.bar_string)
+    std::println(new_struct.foo_string)
 
     // you can't do this because its private to the module
     // std::println(new_struct.bar_string)
@@ -29,10 +29,16 @@ fn main() {
     new_struct.extension_method()
 }
 
+
 fn Baz.extension_method(self) {
     // you can do this because its public
-    std::println(self.bar_string)
+    std::println(self.foo_string)
 
     // you can't do this because its private to the module
     // std::println(self.bar_string)
+}
+
+// the function above is just syntax sugar for
+fn extension_method(self: Baz) {
+    std::println(self.foo_string)
 }
