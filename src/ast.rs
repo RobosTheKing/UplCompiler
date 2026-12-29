@@ -3,6 +3,7 @@ use std::assert_matches;
 use std::marker::PhantomData;
 use logos::Span;
 use crate::operations::{AssignmentOp, BinOp, UnaryOp};
+use crate::parser::ParseError;
 
 pub trait AstVisitor<R, D>
 where
@@ -127,12 +128,32 @@ impl<'src> Expr<'src> {
         }
     }
 
-    pub fn if_expr(if_span: Span, cond: Expr<'src>, body: Expr<'src>, else_expr: Option<Expr<'src>>) -> Self {
-        assert_matches!(&body.kind, ExprKind::Block(_));
-        assert_matches!(&else_expr, Some(Expr { kind: ExprKind::Block(_), span: _ }) | None);
+    /// Creates an if expression
+    ///
+    /// # Arguments
+    ///
+    /// * `if_span`: span of the if token
+    /// * `cond`: condition expression
+    /// * `body`: body of the if expression
+    /// * `else_expr`: the else branch
+    ///
+    /// returns: Result<Expr, ParseError>
+    ///
+    /// # Examples
+    ///
+    /// ```
+    ///
+    /// ```
+    pub fn if_expr(if_span: Span, cond: Expr<'src>, body: Expr<'src>, else_expr: Option<Expr<'src>>) -> Result<Self, ParseError<'src>> {
+        if matches!(&body.kind, ExprKind::Block(_)) {
+            return Err(todo!("add NotABlock"));
+        }
+        if matches!(&else_expr, Some(Expr { kind: ExprKind::Block(_) | ExprKind::If(_), span: _ }) | None) {
+            return Err(todo!("add UnexpectedExpression"));
+        }
 
         let span = if_span.start..if let Some(expr) = &else_expr { expr.span.end } else { (&body).span.end };
-        Expr {
+        Ok(Expr {
             kind: ExprKind::If(
                 If {
                     cond: Box::new(cond),
@@ -141,7 +162,7 @@ impl<'src> Expr<'src> {
                 }
             ),
             span
-        }
+        })
     }
 }
 
