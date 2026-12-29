@@ -14,10 +14,12 @@ My plan:
   - TODO: there are probably more than that one step
 - add functions
 - convert to block based ir
-  - at the start no optimizations
 - convert to non assembly like ir
 - convert to UplIr (my other interpreter project)
 - convert UplIr to assembly
 - add pointers
 - add structs & unions
 - make the compler self hosted
+
+
+no optimizations to code since computers are fast and it doesn't matter
