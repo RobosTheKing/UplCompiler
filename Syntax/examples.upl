@@ -2,9 +2,9 @@
 
 // declare variables
 // immutable (this infers the type of i32)
-val number = 10
+let number = 10;
 // mutable
-var name: String = "Bob"
+let mut name: String = "Bob";
 
 while (cond) {
     // body
@@ -19,7 +19,7 @@ for (i in iterator) {
 }
 
 // copying kotlins if expressions
-val x = if (cond) { 1 } else { 2 }
+let x = if (cond) { 1 } else { 2 }
 
 // declaring a function (by default it is private to the module it is in)
 fn function(parameter: ParameterType) -> ReturnType {

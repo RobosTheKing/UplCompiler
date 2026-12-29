@@ -3,7 +3,7 @@
 // to have something in a different file be in the same module you can do this
 
 // *inside vec_extensions.upl*
-mod vec
+mod vec;
 
 // now everything in this other is now in the vec module
 

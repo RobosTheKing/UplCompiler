@@ -1,115 +1,163 @@
-use crate::ast::{_Accept, AstVisitor, Binary, Expr, Grouping, Literal, LiteralValue, Unary, Let, Ident};
+use crate::ast::{Accept, Assign, AstVisitor, Binary, Block, Expr, ExprStmt, Grouping, Ident, If, Literal, LiteralValue, Stmt, Unary, VisitorData};
+use logos::Span;
 
 pub struct PrintAst;
 
 impl PrintAst {
-    pub fn print(expr: &Expr) -> bool {
+    pub fn print_expr(expr: &Expr) {
         let mut visitor = PrintAst {};
 
         println!("RootNode");
-        expr.accept(&mut visitor, WalkerData::new(true, "".to_string()))
+        expr.accept(&mut visitor, PrintData::new(true, "".to_string()))
+    }
+
+    pub fn print_stmt(stmt: &Stmt) {
+        let mut visitor = PrintAst {};
+
+        println!("RootNode");
+        stmt.accept(&mut visitor, PrintData::new(true, "".to_string()))
     }
 }
 
-struct WalkerData {
+struct PrintData {
     is_last: bool,
     indent: String,
+    span: Option<Span>,
 }
 
-impl WalkerData {
+impl PrintData {
     fn new(is_last: bool, indent: String) -> Self {
-        WalkerData {
+        PrintData {
             is_last,
-            indent
+            indent,
+            span: None
         }
     }
 }
 
-impl AstVisitor<bool, WalkerData> for PrintAst {
-    fn visit_error(&mut self, visitor: (), data: WalkerData) -> bool {
+impl VisitorData for PrintData {
+    fn set_span(&mut self, span: Span) {
+        self.span = Some(span);
+    }
+}
+
+impl AstVisitor<(), PrintData> for PrintAst {
+    fn visit_error(&mut self, _visitor: (), data: PrintData) {
         let prefix = get_prefix(data.is_last);
 
         println!("{}{}{}", data.indent, prefix, "ERROR");
-        
-        true
     }
 
-    fn visit_binary(&mut self, visitor: &Binary, data: WalkerData) -> bool {
+    fn visit_binary(&mut self, visitor: &Binary, data: PrintData) {
         let prefix = get_prefix(data.is_last);
 
-        println!("{}{}{}", data.indent, prefix, format!("Binary op = {}", visitor.op));
+        print!("{}{}Binary op = {}", data.indent, prefix, visitor.op);
+        print_span(data.span);
         let new_indent = get_new_indent(data.indent, data.is_last);
 
-        visitor.left.accept(self, WalkerData::new(false, new_indent.clone()));
-        visitor.right.accept(self, WalkerData::new(true, new_indent));
-        true
+        visitor.left.accept(self, PrintData::new(false, new_indent.clone()));
+        visitor.right.accept(self, PrintData::new(true, new_indent));
     }
 
-    fn visit_grouping(&mut self, visitor: &Grouping, data: WalkerData) -> bool {
+    fn visit_grouping(&mut self, visitor: &Grouping, data: PrintData) {
         let prefix = get_prefix(data.is_last);
 
-        println!("{}{}{}", data.indent, prefix, "Grouping".to_string());
+        print!("{}{}Grouping", data.indent, prefix);
+        print_span(data.span);
         let new_indent = get_new_indent(data.indent, data.is_last);
 
-        visitor.expression.accept(self, WalkerData::new(true, new_indent))
+        visitor.expression.accept(self, PrintData::new(true, new_indent));
     }
 
-    fn visit_literal(&mut self, visitor: &Literal, data: WalkerData) -> bool {
+    fn visit_literal(&mut self, visitor: &Literal, data: PrintData) {
         let prefix = get_prefix(data.is_last);
 
-        println!("{}{}{}", data.indent, prefix, "Literal".to_string());
-        let new_indent = get_new_indent(data.indent, data.is_last);
-
-        print_literal(visitor, new_indent);
-        true
+        print!("{}{}Literal({})", data.indent, prefix, get_literal_rep(visitor));
+        print_span(data.span);
     }
 
-    fn visit_ident(&mut self, visitor: &Ident, data: WalkerData) -> bool {
+    fn visit_ident(&mut self, visitor: &Ident, data: PrintData) {
         let prefix = get_prefix(data.is_last);
 
-        println!("{}{}{}", data.indent, prefix, "Literal".to_string());
-        let new_indent = get_new_indent(data.indent, data.is_last);
-        println!("{}{}", new_indent, visitor.name);
-        
-        true
+        print!("{}{}Ident({})", data.indent, prefix, visitor.name);
+        print_span(data.span);
     }
 
-    fn visit_unary(&mut self, visitor: &Unary, data: WalkerData) -> bool {
+    fn visit_unary(&mut self, visitor: &Unary, data: PrintData) {
         let prefix = get_prefix(data.is_last);
 
-        println!("{}{}{}", data.indent, prefix, format!("Unary op = {}", visitor.op));
+        print!("{}{}Unary op = {}", data.indent, prefix, visitor.op);
+        print_span(data.span);
         let new_indent = get_new_indent(data.indent, data.is_last);
 
-        visitor.right.accept(self, WalkerData::new(true, new_indent))
+        visitor.right.accept(self, PrintData::new(true, new_indent));
     }
 
-    fn visit_let(&mut self, visitor: &Let, data: WalkerData) -> bool {
+    fn visit_expr_stmt(&mut self, visitor: &ExprStmt, data: PrintData) {
         let prefix = get_prefix(data.is_last);
 
-        println!("{}{}{}", data.indent, prefix, format!("Let name = {}", visitor.name));
+        print!("{}{}Expression Statement", data.indent, prefix);
+        print_span(data.span);
         let new_indent = get_new_indent(data.indent, data.is_last);
-        
-        visitor.val.accept(self, WalkerData::new(true, new_indent))
+
+        visitor.expr.accept(self, PrintData::new(true, new_indent));
+    }
+
+    fn visit_block(&mut self, visitor: &Block, data: PrintData) {
+        let prefix = get_prefix(data.is_last);
+
+        print!("{}{}Block", data.indent, prefix);
+        print_span(data.span);
+        let new_indent = get_new_indent(data.indent, data.is_last);
+
+        for stmt in visitor.stmts.iter() {
+            stmt.accept(self, PrintData::new(false, new_indent.clone()));
+        }
+
+        let tail_indent = format!("{}{}", new_indent, get_prefix(true));
+
+        println!("{}Tail", tail_indent.clone());
+
+        let tail_expr_indent = get_new_indent(new_indent, true);
+        match visitor.tail {
+            Some(ref tail) => {
+                tail.accept(self, PrintData::new(true, tail_expr_indent));
+            }
+            None => {
+                println!("{}{}None", tail_expr_indent, get_prefix(true));
+            }
+        }
+    }
+
+    fn visit_assign(&mut self, visitor: &Assign, data: PrintData) {
+        let prefix = get_prefix(data.is_last);
+
+        print!("{}{}Assign op = {}", data.indent, prefix, visitor.op);
+        print_span(data.span);
+        let new_indent = get_new_indent(data.indent, data.is_last);
+
+        visitor.target.accept(self, PrintData::new(false, new_indent.clone()));
+        visitor.val.accept(self, PrintData::new(true, new_indent));
+    }
+
+    fn visit_if(&mut self, visitor: &If, data: PrintData) -> () {
+        todo!("visit_if")
     }
 }
 
-fn print_literal(literal: &Literal, indent: String) {
+fn get_literal_rep<'a>(literal: &Literal) -> String {
     match &literal.value {
-        LiteralValue::String(str) => {
-            print!("{}", indent);
-            print!("{}", get_prefix(true));
-            println!("{}", str);
-        }
-        LiteralValue::Number(num) => {
-            print!("{}", indent);
-            print!("{}", get_prefix(true));
-            println!("{}", num);
-        }
-        LiteralValue::Nil => {
-            print!("{}", indent);
-            print!("{}", get_prefix(true));
-            println!("Nil");
-        }
+        LiteralValue::String(str) => str.to_string(),
+        LiteralValue::Number(num) => num.to_string(),
+        LiteralValue::Bool(b) => b.to_string()
+    }
+}
+
+fn print_span(span: Option<Span>) {
+    if let Some(span) = span {
+        println!("  span = {}..{}", span.start, span.end)
+    } else {
+        println!("  no span")
     }
 }
 

@@ -1,11 +1,11 @@
 // tuples are the same as in rust, but if you want to give them a name you use the tuple keyword
-tuple MyTuple(u32, bool)
+tuple MyTuple(u32, bool);
 
 // to make a tuple you do this
-val tuple = (1, true) // is type (i32, bool) but its not type MyTuple
+let tuple = (1, true); // is type (i32, bool) but its not type MyTuple
 
 // to instantiate named tuples you use them like functions
-val myTuple = MyTuple(2, false) // is of type MyTuple but not of type (i32, bool)
+let myTuple = MyTuple(2, false); // is of type MyTuple but not of type (i32, bool)
 
 // declaring a struct (making it public with 'pub' makes it usable outside of this module)
 struct MyStruct {
@@ -21,7 +21,7 @@ impl MyStruct {
     }
 
     fn new() -> Self {
-        return MyStruct {
+        MyStruct {
             // initialize fields
         }
     }
@@ -34,9 +34,9 @@ impl MyStruct {
 
 // defining an interface (it's literally traits in rust i just like the word interface more)
 interface MyInterface {
-    fn scream() // a static function that the type must implement
+    fn scream(); // a static function that the type must implement
 
-    fn talk(self) // a method that the type must implement
+    fn talk(self); // a method that the type must implement
 
     // works both for methods and static functions
     fn defaultMethod(self) {
@@ -47,11 +47,11 @@ interface MyInterface {
 // implementing an interface
 impl MyInterface for MyStruct {
     fn scream() {
-        println("AAAAAAAAA")
+        println("AAAAAAAAA");
     }
 
     fn talk(self) {
-        println(self.someField)
+        println(self.someField);
     }
 
     // didn't need to implement the default function (though i could have)

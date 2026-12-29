@@ -1,0 +1,36 @@
+// this is going to be a little harder to think about
+
+/// Variables
+
+// to define a variable you use the val or ver keyword
+
+let mut x: string = "string";
+
+let y: i32 = 1;
+
+// there is type inference
+
+let mut x = "string";   // x is of type string
+
+let y = 1;              // y is of type i32
+
+// specifically for numbers to have different types like u32, i64, f32 etc. you can do the same thing as in rust
+
+// either just specify the type of the variable
+let y: u64 = 1;
+
+// or you add the type you want at the end of the number
+let y = 1u64;
+
+// for floats you you can add .0 (for f64) or f at the end of the number (for f32)
+
+let double = 10.0; // is of type f64
+
+let float = 10f;
+
+// any number with a decimal point is a f64 to make it f32 you just add f at the end of the number
+
+let pi = 3.14;  // f64
+let pi = 3.14f; // f32
+
+

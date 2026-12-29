@@ -1,21 +1,23 @@
 use std::fmt::{Display, Formatter};
-use chumsky::combinator::To;
 use logos::Logos;
 
 // 1. Define your Tokens using Logos
-#[derive(Logos, Clone, Debug, PartialEq)]
+#[derive(Logos, Clone, Debug)]
 #[logos(skip r"[ \t\n\f]+")] // Automatically skip whitespace
-pub enum Token {
-    #[token("let")]
-    Let,
+#[repr(u16)]
+pub enum Token<'src> {
     #[token("=")]
-    Assign,
+    Equals,
     #[token(";")]
     Semicolon,
     #[token("+")]
     Plus,
+    #[token("++")]
+    PlusPlus,
     #[token("-")]
     Minus,
+    #[token("--")]
+    MinusMinus,
     #[token("*")]
     Asterisk,
     #[token("/")]
@@ -23,31 +25,74 @@ pub enum Token {
     #[token("%")]
     Percent,
 
+    #[token("(")]
+    OpenParen,
+    #[token(")")]
+    CloseParen,
+    #[token("[")]
+    OpenBracket,
+    #[token("]")]
+    CloseBracket,
+    #[token("{")]
+    OpenBrace,
+    #[token("}")]
+    CloseBrace,
 
-    #[regex("[a-zA-Z_][a-zA-Z0-9_]*", |lex| lex.slice().to_string())]
-    Ident(String),
+    #[token("let")]
+    Let,
+    #[token("true")]
+    True,
+    #[token("false")]
+    False,
+    #[token("if")]
+    If,
+
+    #[regex("[a-zA-Z_][a-zA-Z0-9_]*", |lex| lex.slice())]
+    Ident(&'src str),
 
     #[regex("[0-9]+", |lex| lex.slice().parse::<i64>().unwrap())]
     Int(i64),
 
     // Fallback error token for bad lexing characters
     Error,
+    End
 }
 
-impl Display for Token {
+impl<'src> PartialEq for Token<'src> {
+    fn eq(&self, other: &Self) -> bool {
+        core::mem::discriminant(self) == core::mem::discriminant(other)
+    }
+}
+
+impl<'src> Eq for Token<'src> {}
+
+impl<'src> Display for Token<'src> {
     fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
-        match self {
-            Token::Let => f.write_str("let"),
-            Token::Assign => f.write_str("="),
-            Token::Semicolon => f.write_str(";"),
-            Token::Plus => f.write_str("+"),
-            Token::Minus => f.write_str("-"),
-            Token::Asterisk => f.write_str("*"),
-            Token::ForwardSlash => f.write_str("/"),
-            Token::Percent => f.write_str("%"),
-            Token::Ident(name) => f.write_str(format!("ident({})", name).as_str()),
-            Token::Int(num) => f.write_str(format!("int({})", num).as_str()),
-            Token::Error => f.write_str("ERROR"),
-        }
+        let text = match self {
+            Token::Let => "let",
+            Token::Equals => "=",
+            Token::Semicolon => ";",
+            Token::Plus => "+",
+            Token::Minus => "-",
+            Token::Asterisk => "*",
+            Token::ForwardSlash => "/",
+            Token::Percent => "%",
+            Token::Error => "ERROR",
+            Token::OpenParen => "(",
+            Token::CloseParen => ")",
+            Token::OpenBracket => "[",
+            Token::CloseBracket => "]",
+            Token::OpenBrace => "{",
+            Token::CloseBrace => "}",
+            Token::End => "end of file",
+            Token::Int(num) => return write!(f, "int({})", num),
+            Token::Ident(name) => return write!(f, "ident({})", name),
+            Token::PlusPlus => "++",
+            Token::MinusMinus => "--",
+            Token::True => "true",
+            Token::False => "false",
+            Token::If => "if",
+        };
+        f.write_str(text)
     }
 }
