@@ -53,8 +53,9 @@ pub enum Token<'src> {
     #[regex("[0-9]+", |lex| lex.slice().parse::<i64>().unwrap())]
     Int(i64),
 
-    // Fallback error token for bad lexing characters
+    /// Fallback error token for bad lexing characters
     Error,
+    /// end of file
     End
 }
 
