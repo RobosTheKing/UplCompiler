@@ -1,4 +1,4 @@
-#Upl
+# Upl
 
 This is a personal project. If there are bugs idc. If you want to contribute please do not use AI since this is a learning experience for me.
 
